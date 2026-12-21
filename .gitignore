@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+data/sift/
+data/*.hdf5
+data/demo/emb_*.npy
+results/*
+!results/.gitkeep
