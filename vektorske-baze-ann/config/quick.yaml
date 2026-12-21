@@ -1,0 +1,36 @@
+# Brza provera (1–2 minuta): sintetički vektori, ne traži nikakve fajlove.
+# Pokretanje: python -m ann_bench.benchmark --config config/quick.yaml
+dataset:
+  name: random
+  n_base: 50000
+  n_queries: 1000
+  dim: 128
+  n_clusters: 100
+k: 10
+threads: 1
+repeats: 3
+latency_queries: 100
+max_train: 50000
+seed: 0
+output: results/quick_{timestamp}.csv
+indexes:
+  - name: Flat
+    factory: Flat
+  - name: IVF256,Flat
+    factory: IVF256,Flat
+    param: nprobe
+    values: [1, 2, 4, 8, 16, 32]
+  - name: HNSW32
+    factory: HNSW32
+    build: {efConstruction: 40}
+    param: efSearch
+    values: [16, 32, 64, 128]
+  - name: IVF256,PQ16
+    factory: IVF256,PQ16
+    param: nprobe
+    values: [1, 4, 16, 32]
+  - name: IVF256,PQ16 + Refine
+    factory: IVF256,PQ16,RFlat
+    param: nprobe
+    values: [4, 16, 32]
+    search_params: {k_factor: 4}

@@ -1,0 +1,89 @@
+# Mali primer korpusa za demo. Jedna rečenica po redu; redovi koji počinju sa # se preskaču.
+# Za odbranu zameni ga većim korpusom (vidi TODO.md, korak "Demo").
+Indeks u bazi podataka je pomoćna struktura koja ubrzava pronalaženje redova bez pregledanja cele tabele.
+B-stablo održava ključeve sortiranim i omogućava pretragu, umetanje i brisanje u logaritamskom vremenu.
+Heš indeks preslikava vrednost ključa na lokaciju zapisa i pogodan je za upite sa tačnim poklapanjem.
+Kompozitni indeks obuhvata više kolona, pa redosled kolona utiče na to koje upite može da ubrza.
+Upitni optimizator procenjuje cenu različitih planova izvršavanja i bira da li će koristiti indeks.
+Invertovani indeks povezuje svaku reč sa listom dokumenata u kojima se ona pojavljuje.
+Previše indeksa usporava upis podataka, jer se pri svakoj izmeni moraju ažurirati i indeksi.
+Relaciona baza podataka čuva podatke u tabelama koje su povezane ključevima.
+SQL upit sa JOIN operacijom spaja redove iz dve tabele na osnovu zajedničke kolone.
+Transakcija u bazi podataka mora biti atomična, konzistentna, izolovana i trajna.
+Replikacija čuva kopije podataka na više servera radi veće dostupnosti.
+Particionisanje deli veliku tabelu na manje delove koji se lakše pretražuju.
+Keširanje čuva često korišćene podatke u brzoj memoriji kako bi se smanjilo vreme odgovora.
+Vektorska baza podataka čuva vektore i omogućava pretragu po sličnosti.
+Ugrađivanje je niz brojeva koji opisuje značenje teksta, slike ili zvuka.
+Slični dokumenti dobijaju vektore koji su međusobno blizu u vektorskom prostoru.
+Kosinusna sličnost meri ugao između dva vektora i ne zavisi od njihove dužine.
+Euklidsko rastojanje je dužina prave linije između dve tačke u prostoru.
+Pretraga grubom silom upoređuje upit sa svakim vektorom u bazi i uvek daje tačan rezultat.
+Približna pretraga najbližih suseda žrtvuje mali deo tačnosti da bi bila mnogo brža.
+HNSW gradi više slojeva grafa i pretragu počinje od najvišeg sloja sa malo čvorova.
+IVF indeks deli vektore u grupe pomoću algoritma k-srednjih vrednosti.
+Parametar nprobe određuje koliko grupa se pregleda tokom pretrage u IVF indeksu.
+Kvantizacija proizvoda deli vektor na manje delove i svaki deo zamenjuje kratkim kodom.
+Kompresija vektora smanjuje zauzeće memorije, ali unosi malu grešku u procenu rastojanja.
+Odziv pokazuje koliki deo pravih suseda je pretraga uspela da pronađe.
+Broj upita u sekundi pokazuje koliko upita sistem može da obradi u jednoj sekundi.
+Biblioteka Faiss sadrži veliki broj algoritama za pretragu sličnih vektora.
+DiskANN čuva veći deo indeksa na SSD disku i u memoriji drži samo kompresovane kodove.
+Prokletstvo dimenzionalnosti otežava indeksiranje podataka sa velikim brojem dimenzija.
+Veliki jezički modeli koriste spoljnu bazu znanja da bi odgovori bili tačniji.
+Neuronska mreža uči tako što postepeno menja težine kako bi smanjila grešku.
+Konvolucione mreže se često koriste za prepoznavanje objekata na slikama.
+Skup podataka se deli na deo za treniranje, deo za validaciju i deo za testiranje.
+Preprilagođavanje nastaje kada model zapamti podatke za treniranje umesto da nauči opšta pravila.
+Gradijentni spust pomera parametre modela u smeru u kome greška najbrže opada.
+Transformer arhitektura koristi mehanizam pažnje za obradu niza reči.
+Model za prepoznavanje biljaka razvrstava fotografije listova prema vrsti biljke.
+Augmentacija podataka veštački povećava skup slika rotiranjem, isecanjem i promenom boja.
+Paralelno izvršavanje na više jezgara procesora može značajno ubrzati obradu podataka.
+Grafička kartica izvršava hiljade jednostavnih operacija istovremeno.
+SSD disk je brži od klasičnog hard diska jer nema pokretnih delova.
+Radna memorija je brza, ali se njen sadržaj gubi kada se računar isključi.
+Kontejneri omogućavaju da se aplikacija pokrene na isti način na različitim računarima.
+Git čuva istoriju izmena koda i omogućava rad više programera na istom projektu.
+REST API omogućava komunikaciju između klijenta i servera preko HTTP zahteva.
+Jedinični testovi proveravaju da li pojedinačne funkcije rade ispravno.
+Za pripremu sarme potrebni su kiseli kupus, mleveno meso i pirinač.
+Ajvar se pravi od pečenih crvenih paprika koje se ljušte i melju.
+Gibanica se priprema od kora, jaja, sira i kisele vode.
+Kafa se kuva u džezvi i služi uz čašu hladne vode.
+Proja je hleb od kukuruznog brašna koji se često jede uz sir i kajmak.
+Pasulj se najčešće kuva sa suvim mesom i lukom.
+Fudbalska utakmica traje devedeset minuta, podeljenih u dva poluvremena.
+Košarkaška reprezentacija je osvojila medalju na evropskom prvenstvu.
+Teniski meč se igra na dva ili tri dobijena seta.
+Maraton je trka duga nešto više od četrdeset dva kilometra.
+Redovno trčanje poboljšava izdržljivost i rad srca.
+Odbojka se igra preko mreže, a svaka ekipa ima šest igrača na terenu.
+Niš je jedan od najstarijih gradova na Balkanu.
+Tvrđava u Nišu nalazi se na obali reke Nišave.
+Beograd leži na ušću Save u Dunav.
+Planina Kopaonik je poznata po skijalištima i zimskom turizmu.
+Đerdapska klisura je najveća klisura u Evropi.
+Manastir Studenica je pod zaštitom UNESKO-a.
+Za putovanje vozom potrebno je kupiti kartu pre ulaska u voz.
+Avionom se od Niša do Beča stiže za otprilike sat i po.
+Violina ima četiri žice i svira se gudalom.
+Orkestar izvodi simfoniju pod vođstvom dirigenta.
+Gitara je jedan od najpopularnijih instrumenata za učenje.
+Pesma se snima u studiju, a zatim se miksuje i obrađuje.
+Fotosinteza je proces u kome biljke od svetlosti, vode i ugljen-dioksida stvaraju šećer.
+Pčele oprašuju cveće i proizvode med.
+Mačke spavaju i do šesnaest sati dnevno.
+Psi se lako dresiraju jer brzo uče komande i vole nagradu.
+Kiša nastaje kada se vodena para u oblacima ohladi i kondenzuje.
+Zemlja obiđe oko Sunca za otprilike tri stotine šezdeset pet dana.
+Mesec nema sopstvenu svetlost, već odbija svetlost Sunca.
+Voda ključa na sto stepeni Celzijusa pri normalnom pritisku.
+Doručak daje energiju za početak radnog dana.
+Dovoljno sna je važno za koncentraciju i pamćenje.
+Ispitni rok počinje početkom februara, a prijava ispita traje nedelju dana.
+Studentski rad se brani pred komisijom od tri člana.
+Prezentacija rada traje deset minuta, nakon čega slede pitanja komisije.
+Biblioteka fakulteta radi radnim danima od osam do osamnaest časova.
+Seminarski rad treba da sadrži uvod, razradu, zaključak i spisak literature.
+Literatura se navodi tako da čitalac može da pronađe svaki korišćeni izvor.

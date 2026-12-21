@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANN Benchmark</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7FB2E5" stroke-width="2" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg>
+      ANN Benchmark
+    </div>
+    <nav class="tabs">
+      <a href="#rezultati" data-view="rezultati">Rezultati</a>
+      <a href="#pretraga" data-view="pretraga">Uporedna pretraga</a>
+      <a href="#eksperiment" data-view="eksperiment">Novi eksperiment</a>
+    </nav>
+    <div class="byline">Studijsko istraživački rad · Anja Cokanović</div>
+  </div>
+</header>
+
+<!-- ============================================================ REZULTATI -->
+<main id="view-rezultati" class="view">
+  <div class="page-head">
+    <div class="grow">
+      <h1>Rezultati eksperimenta</h1>
+      <p class="sub" id="res-meta">Izaberi CSV fajl sa rezultatima.</p>
+    </div>
+    <label class="field">IZVOR PODATAKA
+      <select id="res-file"></select>
+    </label>
+    <a class="btn btn-secondary" id="res-download" href="#">Izvezi tabelu (CSV)</a>
+    <button class="btn btn-primary" id="res-plots">Izvezi grafike za rad (PNG)</button>
+  </div>
+  <div id="res-plot-links" class="notice hidden"></div>
+
+  <div id="res-empty" class="card empty hidden">
+    <h2>Još nema rezultata</h2>
+    <p>Pokreni eksperiment na kartici <a href="#eksperiment">Novi eksperiment</a> ili iz komandne linije:
+      <code>python -m ann_bench.benchmark --config config/quick.yaml</code></p>
+  </div>
+
+  <div id="res-content">
+    <section class="card row-card">
+      <span class="label-strong">Ciljni odziv (recall@k)</span>
+      <div class="pills" id="res-targets"></div>
+      <span class="muted">Kartice ispod prikazuju najbolju konfiguraciju svakog indeksa koja dostiže ovaj odziv.</span>
+    </section>
+
+    <section class="kpis">
+      <div class="card kpi"><span class="kpi-label">NAJBRŽI INDEKS</span><span class="kpi-value" id="kpi-fast">–</span><span class="kpi-sub" id="kpi-fast-sub"></span></div>
+      <div class="card kpi"><span class="kpi-label">UBRZANJE U ODNOSU NA FLAT</span><span class="kpi-value" id="kpi-speedup">–</span><span class="kpi-sub">QPS najbržeg / QPS tačne pretrage</span></div>
+      <div class="card kpi"><span class="kpi-label">NAJMANJE MEMORIJE</span><span class="kpi-value" id="kpi-mem">–</span><span class="kpi-sub" id="kpi-mem-sub"></span></div>
+      <div class="card kpi"><span class="kpi-label">NAJSPORIJA IZGRADNJA</span><span class="kpi-value" id="kpi-build">–</span><span class="kpi-sub" id="kpi-build-sub"></span></div>
+    </section>
+
+    <section class="split">
+      <div class="card chart-card">
+        <div class="card-head">
+          <h2>Odziv i brzina</h2>
+          <span class="muted">viša kriva = bolji indeks · Y osa logaritamska</span>
+        </div>
+        <div id="chart-main" class="chart"></div>
+        <div id="chart-legend" class="legend"></div>
+      </div>
+      <aside class="card side-card">
+        <h2>Uticaj parametra</h2>
+        <div class="segmented" id="param-switch"></div>
+        <div id="chart-param" class="chart"></div>
+        <div class="legend legend-col">
+          <span><i class="sw" style="background:#2E74B5"></i>odziv</span>
+          <span><i class="sw dashed"></i><span>QPS (relativno, max = <b id="param-max">–</b>)</span></span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card table-card">
+      <div class="card-head padded">
+        <h2>Sve konfiguracije</h2>
+        <label class="check"><input type="checkbox" id="only-pareto">Samo Pareto-optimalne</label>
+      </div>
+      <div class="table-wrap">
+        <table class="t" id="res-table">
+          <thead><tr>
+            <th scope="col">Indeks</th><th scope="col">Parametri</th><th scope="col" class="num">Odziv@k</th>
+            <th scope="col" class="num">QPS</th><th scope="col" class="num">Latencija p50</th>
+            <th scope="col" class="num">Memorija</th><th scope="col" class="num">Izgradnja</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============================================================ PRETRAGA -->
+<main id="view-pretraga" class="view hidden">
+  <div class="page-head">
+    <div class="grow">
+      <h1>Uporedna pretraga</h1>
+      <p class="sub" id="demo-meta">Isti upit se šalje u tri indeksa.</p>
+    </div>
+  </div>
+  <form class="card search-form" id="demo-form">
+    <label class="field grow">UPIT
+      <span class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E74B5" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="text" id="demo-query" placeholder="npr. kako indeks ubrzava pretragu u bazi podataka" autocomplete="off">
+      </span>
+    </label>
+    <label class="field">BROJ REZULTATA (k)
+      <select id="demo-k"><option>5</option><option>10</option></select>
+    </label>
+    <button class="btn btn-dark" type="submit" id="demo-go">Pretraži</button>
+  </form>
+  <div id="demo-msg" class="notice hidden"></div>
+  <div class="cols" id="demo-cols"></div>
+  <section class="explain">
+    <div><b>Zašto se rezultati razlikuju?</b><span>Približne metode ne pregledaju celu bazu, pa ponekad propuste nekog od pravih suseda.</span></div>
+    <div><b class="orange">Narandžasto označen rezultat</b><span>Nalazi se u odgovoru indeksa, ali ga tačna pretraga nije svrstala u prvih k.</span></div>
+    <div><b>Poklapanje = odziv</b><span>Broj zajedničkih rezultata sa Flat kolonom, podeljen sa k, jednak je odzivu za ovaj upit.</span></div>
+  </section>
+</main>
+
+<!-- ============================================================ EKSPERIMENT -->
+<main id="view-eksperiment" class="view hidden">
+  <div class="page-head">
+    <div class="grow">
+      <h1>Novi eksperiment</h1>
+      <p class="sub">Podešavanja se čuvaju u config/experiment.yaml, a merenje pokreće ann_bench.benchmark.</p>
+    </div>
+    <button class="btn btn-secondary" id="exp-save">Sačuvaj konfiguraciju</button>
+    <button class="btn btn-accent" id="exp-start">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+      Pokreni eksperiment
+    </button>
+  </div>
+  <div id="exp-msg" class="notice hidden"></div>
+  <div class="split align-start">
+    <div class="stack grow-main">
+      <section class="card padded-card">
+        <h2>Podaci i uslovi merenja</h2>
+        <div class="grid3">
+          <label class="field">SKUP PODATAKA
+            <select id="ds-name">
+              <option value="sift1m">SIFT1M (data/sift)</option>
+              <option value="random">Sintetički (grupisani) vektori</option>
+              <option value="hdf5">HDF5 (ANN-Benchmarks)</option>
+              <option value="npy">Sopstveni .npy fajl</option>
+            </select>
+          </label>
+          <label class="field">BROJ VEKTORA (prazno = svi)<input type="number" id="ds-nbase" min="1000" step="1000"></label>
+          <label class="field">BROJ UPITA<input type="number" id="ds-nq" min="10" step="10"></label>
+          <label class="field">PUTANJA (sift1m, hdf5, npy)<input type="text" id="ds-path"></label>
+          <label class="field">DIMENZIJA (sintetički)<input type="number" id="ds-dim" min="2"></label>
+          <label class="field">k (BROJ SUSEDA)<input type="number" id="cfg-k" min="1"></label>
+          <label class="field">BROJ NITI<input type="number" id="cfg-threads" min="1"></label>
+          <label class="field">PONAVLJANJA<input type="number" id="cfg-repeats" min="1"></label>
+          <label class="field">MAKS. VEKTORA ZA TRENIRANJE<input type="number" id="cfg-maxtrain" min="1000" step="1000"></label>
+        </div>
+      </section>
+      <section class="card padded-card">
+        <div class="card-head">
+          <h2>Indeksi i parametri</h2>
+          <span class="muted">Faiss index_factory · vrednosti parametra se ispituju redom</span>
+          <button class="btn btn-ghost" id="idx-add" type="button">+ Dodaj indeks</button>
+        </div>
+        <div id="idx-list" class="stack"></div>
+      </section>
+    </div>
+    <aside class="stack side">
+      <section class="card padded-card">
+        <div class="card-head">
+          <h2>Tok izvršavanja</h2>
+          <span class="badge" id="exp-badge">nije pokrenut</span>
+        </div>
+        <ol class="steps" id="exp-steps"><li class="muted">Koraci se pojavljuju kada pokreneš eksperiment.</li></ol>
+        <button class="btn btn-danger" id="exp-stop" disabled>Zaustavi</button>
+      </section>
+      <section class="log">
+        <span class="log-title">LOG</span>
+        <pre id="exp-log"></pre>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div id="tooltip" class="tooltip hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

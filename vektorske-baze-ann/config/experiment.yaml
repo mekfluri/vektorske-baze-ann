@@ -1,0 +1,40 @@
+# Glavni eksperiment za rad (poglavlje 7): SIFT1M, 1 000 000 vektora, d = 128.
+# Pokretanje: python -m ann_bench.benchmark --config config/experiment.yaml
+dataset:
+  name: sift1m          # sift1m | random | hdf5 | npy
+  path: data/sift       # folder sa sift_base.fvecs, sift_query.fvecs, sift_groundtruth.ivecs
+  n_queries: 10000
+  # n_base: 100000      # otkomentariši za bržu probu (tačni susedi se tada računaju ponovo)
+k: 10
+threads: 1              # jedna nit = pošteno poređenje indeksa
+repeats: 3              # QPS = medijana od 3 merenja
+latency_queries: 200    # broj upita za merenje latencije (jedan po jedan)
+max_train: 500000       # najviše vektora za treniranje (k-means, PQ)
+seed: 0
+output: results/results_{timestamp}.csv
+indexes:
+  - name: Flat
+    factory: Flat
+  - name: IVF4096,Flat
+    factory: IVF4096,Flat
+    param: nprobe
+    values: [1, 2, 4, 8, 16, 32, 64, 128]
+  - name: HNSW32
+    factory: HNSW32
+    build: {efConstruction: 40}
+    param: efSearch
+    values: [16, 32, 64, 128, 256, 512]
+  - name: IVF4096,PQ16
+    factory: IVF4096,PQ16
+    param: nprobe
+    values: [1, 4, 16, 32, 64, 128]
+  - name: IVF4096,PQ16 + Refine
+    factory: IVF4096,PQ16,RFlat
+    param: nprobe
+    values: [16, 32, 64]
+    search_params: {k_factor: 4}
+  - name: IVF4096_HNSW32,PQ16
+    factory: IVF4096_HNSW32,PQ16
+    param: nprobe
+    values: [16, 32, 64]
+    search_params: {quantizer_efSearch: 64}
